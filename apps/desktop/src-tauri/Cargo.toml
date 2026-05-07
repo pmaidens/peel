@@ -1,0 +1,21 @@
+[package]
+name = "peel-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Desktop app for Peel."
+readme = "../../../README.md"
+publish = false
+
+[lib]
+name = "peel_desktop"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[dependencies]
+peel-core.workspace = true
+serde.workspace = true
+tauri.workspace = true
+tauri-plugin-dialog.workspace = true
+
+[build-dependencies]
+tauri-build.workspace = true

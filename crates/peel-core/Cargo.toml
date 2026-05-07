@@ -1,0 +1,19 @@
+[package]
+name = "peel-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description.workspace = true
+readme = "../../README.md"
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+bzip2.workspace = true
+flate2.workspace = true
+infer.workspace = true
+tar.workspace = true
+thiserror.workspace = true
+xz2.workspace = true
+zip.workspace = true
+zstd.workspace = true

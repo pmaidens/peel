@@ -1,0 +1,33 @@
+[workspace]
+members = [
+    "apps/desktop/src-tauri",
+    "crates/peel-cli",
+    "crates/peel-core",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A Rust archive extractor with a native desktop app and CLI."
+readme = "README.md"
+keywords = ["archive", "extract", "tar", "zip", "macos"]
+categories = ["compression", "filesystem"]
+
+[workspace.dependencies]
+anyhow = "1"
+bzip2 = "0.6"
+clap = { version = "4", features = ["derive"] }
+flate2 = "1"
+infer = "0.19"
+peel-core = { path = "crates/peel-core" }
+serde = { version = "1", features = ["derive"] }
+tar = "0.4"
+tauri = "2"
+tauri-build = "2"
+tauri-plugin-dialog = "2"
+thiserror = "2"
+xz2 = "0.1"
+zip = { version = "8", default-features = false, features = ["bzip2", "deflate", "deflate64", "xz", "zstd"] }
+zstd = "0.13"

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Peel</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-label="Archive extraction">
+        <div class="toolbar">
+          <div>
+            <h1>Peel</h1>
+            <p id="format-list">Loading formats...</p>
+          </div>
+          <button id="detect-button" type="button">Detect</button>
+        </div>
+
+        <form id="extract-form" class="form">
+          <label>
+            <span>Archive</span>
+            <input id="archive-path" name="archive" type="text" autocomplete="off" />
+          </label>
+
+          <label>
+            <span>Output</span>
+            <input id="output-path" name="output" type="text" autocomplete="off" />
+          </label>
+
+          <div class="actions">
+            <button id="archive-picker" type="button">Choose archive</button>
+            <button type="submit">Extract</button>
+          </div>
+        </form>
+
+        <div class="status" role="status" aria-live="polite">
+          <span id="archive-kind">No archive selected</span>
+          <strong id="status-message"></strong>
+        </div>
+      </section>
+
+      <aside class="queue" aria-label="Opened archives">
+        <h2>Opened</h2>
+        <ul id="opened-list"></ul>
+      </aside>
+    </main>
+    <script src="./main.js"></script>
+  </body>
+</html>

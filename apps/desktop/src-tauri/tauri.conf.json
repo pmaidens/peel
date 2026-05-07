@@ -1,0 +1,84 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Peel",
+  "version": "0.1.0",
+  "identifier": "dev.petermaidens.peel",
+  "mainBinaryName": "peel-desktop",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Peel",
+        "width": 900,
+        "height": 620,
+        "minWidth": 720,
+        "minHeight": 520,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg"],
+    "category": "Utility",
+    "shortDescription": "Archive extraction for macOS.",
+    "longDescription": "Peel is a Rust-based archive extractor with a macOS desktop app, CLI, file associations, and Finder workflow integration.",
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "infoPlist": "Info.plist"
+    },
+    "fileAssociations": [
+      {
+        "ext": ["zip"],
+        "name": "ZIP archive",
+        "mimeType": "application/zip",
+        "role": "Viewer",
+        "rank": "Default",
+        "contentTypes": ["com.pkware.zip-archive", "public.zip-archive", "public.archive"]
+      },
+      {
+        "ext": ["tar"],
+        "name": "TAR archive",
+        "mimeType": "application/x-tar",
+        "role": "Viewer",
+        "rank": "Default",
+        "contentTypes": ["public.tar-archive", "public.archive"]
+      },
+      {
+        "ext": ["tgz", "tar.gz", "gz"],
+        "name": "Gzip-compressed TAR archive",
+        "mimeType": "application/gzip",
+        "role": "Viewer",
+        "rank": "Default"
+      },
+      {
+        "ext": ["tbz2", "tar.bz2", "bz2"],
+        "name": "Bzip2-compressed TAR archive",
+        "mimeType": "application/x-bzip2",
+        "role": "Viewer",
+        "rank": "Default"
+      },
+      {
+        "ext": ["txz", "tar.xz", "xz"],
+        "name": "XZ-compressed TAR archive",
+        "mimeType": "application/x-xz",
+        "role": "Viewer",
+        "rank": "Default"
+      },
+      {
+        "ext": ["tzst", "tar.zst", "zst"],
+        "name": "Zstandard-compressed TAR archive",
+        "mimeType": "application/zstd",
+        "role": "Viewer",
+        "rank": "Default"
+      }
+    ]
+  }
+}
